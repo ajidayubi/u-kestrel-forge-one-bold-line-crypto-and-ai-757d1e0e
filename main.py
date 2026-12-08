@@ -21,6 +21,11 @@ LINE = (
 MAX_CHARS = 200
 
 
+import os
+
+OUT_DIR = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+
+
 def main() -> None:
     text = LINE
     if not text or not text.strip():
@@ -30,10 +35,8 @@ def main() -> None:
     if "\n" in text.strip():
         raise SystemExit("entry must be exactly one line")
     text.encode("utf-8")  # raises if not valid UTF-8
-    import os
-
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    os.makedirs(OUT_DIR, exist_ok=True)
+    with open(os.path.join(OUT_DIR, "entry.txt"), "w", encoding="utf-8") as f:
         f.write(text + "\n")
 
 
